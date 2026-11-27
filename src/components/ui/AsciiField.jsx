@@ -23,7 +23,7 @@ const CONFIG = {
 };
 
 const RAMP = ".:+*#";
-const BLOCKS = "·░▒▓";
+const BLOCKS = "░▒▓█";
 const GLITCH = "01<>/\\{}[];=+*#$&%!?";
 const LEVELS = 20;
 
@@ -65,7 +65,7 @@ function buildPalette(lightFrom, lightTo, alphaFrom, alphaTo, sat) {
 }
 
 const COLD = buildPalette(11, 24, 0.3, 0.75, 55);
-const HOT = buildPalette(18, 36, 0.4, 0.85, 65);
+const HOT = buildPalette(42, 74, 0.55, 1, 90);
 
 export default function AsciiField({ ref, className = "" }) {
   const canvasRef = useRef(null);

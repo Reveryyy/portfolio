@@ -2,7 +2,7 @@ const traduzioni = {
   it: {
     hero_prompt: "whoami",
     intro_desc1:
-      "Scrivo software da quando avevo undici anni: conosco le spigot-api e springboot con Java, uso kotlin per le app e adesso sto imparando React.",
+      "Scrivo software da quando avevo undici anni. Lavoro soprattutto sul backend con Java: Spring Boot, REST API, SQL e le Spigot API per i plugin Minecraft. Sul frontend uso HTML/CSS e adesso sto imparando React.",
     intro_anni_codice: "anni di codice",
     intro_progetti: "progetti",
     intro_linguaggi: "linguaggi principali",
@@ -22,7 +22,7 @@ const traduzioni = {
     parliamo_codice: "Parliamo di codice.",
     contatti_desc1:
       "Scrivimi per un progetto, una collaborazione o semplicemente per",
-    contatti_desc2: "confrontarci su Java, Kotlin e React.",
+    contatti_desc2: "confrontarci su Java, Spring Boot e React.",
     menu_progetti: "progetti",
     menu_percorso: "percorso",
     menu_competenze: "competenze",
@@ -31,7 +31,7 @@ const traduzioni = {
   en: {
     hero_prompt: "whoami",
     intro_desc1:
-      "I’ve been writing software since I was eleven: I have experience with the Spigot API and Spring Boot using Java, I use Kotlin for app development, and I’m currently learning React.",
+      "I’ve been writing software since I was eleven. I mostly work on the backend with Java: Spring Boot, REST APIs, SQL and the Spigot API for Minecraft plugins. On the frontend I use HTML/CSS, and I’m currently learning React.",
     intro_anni_codice: "years coding",
     intro_progetti: "projects",
     intro_linguaggi: "main languages",
@@ -51,7 +51,7 @@ const traduzioni = {
     parliamo_codice: "Let's talk code.",
     contatti_desc1:
       "Write to me about a project, a collaboration, or simply to",
-    contatti_desc2: "talk about Java, Kotlin, and React.",
+    contatti_desc2: "talk about Java, Spring Boot, and React.",
     menu_progetti: "projects",
     menu_percorso: "journey",
     menu_competenze: "skills",

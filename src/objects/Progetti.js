@@ -7,7 +7,7 @@ const progetti = [
     description_en:
       "This page you're viewing is my personal portfolio, containing all the information you need about me and my projects.",
     anno: "2026",
-    tags: ["React", "HTML/CSS"],
+    tags: ["React", "HTML/CSS", "Claude"],
     github: "https://github.com/Reveryyy/portfolio",
     stato_it: "Completato",
     stato_en: "Completed",

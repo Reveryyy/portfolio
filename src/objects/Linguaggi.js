@@ -1,5 +1,5 @@
 const linguaggi = [
-  { linguaggio: "Java", specializzazione: "Springboot", stato: "completato" },
+  { linguaggio: "Java", specializzazione: "Spring Boot", stato: "completato" },
   { linguaggio: "Kotlin", specializzazione: "Android", stato: "completato" },
   { linguaggio: "React", stato: "in corso" },
 ];

@@ -1,133 +1,124 @@
 .project {
-  height: 30dvh;
-  width: var(--project-width);
-
-  background-color: var(--colore-sfondo-project);
-  border: 1px solid var(--colore-separatore-bordo);
-  border-radius: 8px;
-
+  position: relative;
   display: flex;
   flex-direction: column;
-
-  transition: all 0.15s ease-out;
-  opacity: 1;
-  transform: translateY(0);
+  height: 100%;
+  padding: 1.5rem;
+  background: linear-gradient(160deg, var(--bg-3), var(--bg-2) 60%);
+  border: 1px solid var(--line);
+  transition:
+    border-color 0.25s,
+    transform 0.25s,
+    background 0.25s;
 }
 
 .project:hover {
-  border-color: var(--colore-bottone-hover);
-  transform: translateY(-2px);
-
-  cursor: pointer;
+  border-color: var(--red-700);
+  transform: translateY(-3px);
+  background: linear-gradient(160deg, var(--red-900), var(--bg-2) 70%);
 }
 
-.number_rows {
+.corner {
+  position: absolute;
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  line-height: 1;
+  color: var(--red-600);
+  opacity: 0;
+  transition:
+    opacity 0.2s,
+    transform 0.25s;
+}
+
+.tl {
+  top: -0.45rem;
+  left: -0.3rem;
+  transform: translate(4px, 4px);
+}
+.tr {
+  top: -0.45rem;
+  right: -0.3rem;
+  transform: translate(-4px, 4px);
+}
+.bl {
+  bottom: -0.45rem;
+  left: -0.3rem;
+  transform: translate(4px, -4px);
+}
+.br {
+  bottom: -0.45rem;
+  right: -0.3rem;
+  transform: translate(-4px, -4px);
+}
+
+.project:hover .corner {
+  opacity: 1;
+  transform: none;
+  color: var(--red-300);
+}
+
+.top {
   display: flex;
   justify-content: space-between;
-  margin-left: 1dvw;
-  margin-right: 1dvw;
-  margin-top: 2dvh;
-
-  color: var(--colore-testo-scuro);
-  font-size: 0.6rem;
-  font-family: var(--font-testo-mono);
-  font-weight: bold;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--dim);
 }
 
-.project_title {
-  color: var(--colore-titolo);
+.title {
+  margin: 1.25rem 0 0.5rem;
+  font-family: var(--mono);
+  font-weight: 600;
+  font-size: 1.4rem;
+  white-space: pre;
+}
+
+.description {
+  margin: 0;
+  flex: 1;
+  color: var(--muted);
   font-size: 0.95rem;
-  font-weight: bold;
-  font-family: var(--font-sans);
-
-  margin-left: 1dvw;
-  margin-top: 1dvh;
-}
-
-.project_description {
-  color: var(--colore-testo);
-
-  margin-top: 1dvh;
-  margin-left: 1dvw;
-  margin-right: 1dvh;
-  font-size: 0.8rem;
-  font-family: var(--font-sans);
-}
-
-.tags_row {
-  display: flex;
-  margin-top: auto;
-  margin-bottom: 3dvh;
-  margin-left: 1dvw;
-  margin-right: 1dvw;
-  gap: 5px;
 }
 
 .tags {
-  color: var(--colore-testo-highlights);
-  padding: 3px 6px;
-  border: 1px solid var(--colore-testo-highlights);
-  border-radius: 4px;
-  font-size: 0.6rem;
-  font-family: var(--font-testo-mono);
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  font-family: var(--mono);
+  font-size: 0.72rem;
 }
 
-.separator {
-  background-color: var(--colore-separatore-bordo);
-  height: 1px;
-  width: auto;
-
-  margin-left: 1dvw;
-  margin-right: 1dvw;
+.tags li {
+  padding: 0.1rem 0.45rem;
+  border: 1px solid var(--line);
+  color: var(--muted);
 }
 
-.stato_row {
+.status {
   display: flex;
   justify-content: space-between;
-
-  margin-left: 1dvw;
-  margin-right: 1dvw;
-  margin-top: 1dvh;
-  margin-bottom: 2dvh;
-
-  color: var(--colore-testo-scuro);
-  font-size: 0.55rem;
-  font-family: var(--font-testo-mono);
-  font-weight: bold;
+  margin-top: 1.25rem;
+  padding-top: 0.9rem;
+  border-top: 1px dashed var(--line);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--muted);
 }
 
-@media (max-width: 768px) {
-  .project {
-    width: var(--project-width);
-    min-height: 220px;
-    height: auto;
-  }
+.dot {
+  color: var(--red-500);
+  margin-right: 0.4rem;
+}
 
-  .number_rows {
-    margin-left: 4vw;
-    margin-right: 4vw;
-  }
+.arrow {
+  color: var(--red-500);
+  transition: transform 0.25s;
+}
 
-  .tags_row {
-    margin-left: 4vw;
-    margin-right: 4vw;
-  }
-
-  .separator {
-    margin-left: 4vw;
-    margin-right: 4vw;
-  }
-
-  .stato_row {
-    margin-left: 4vw;
-    margin-right: 4vw;
-  }
-
-  .project_title {
-    margin-left: 4dvw;
-    margin-top: 2dvh;
-  }
-  .project_description {
-    margin-left: 4dvw;
-  }
+.project:hover .arrow {
+  transform: translate(2px, -2px);
+  color: var(--red-300);
 }

@@ -1,30 +1,31 @@
 import Sezione from "../layout/Sezione";
-import style from "./Skill.module.css";
 import competenze from "../../objects/Competenze";
+import style from "./Skill.module.css";
 
+// ogni gruppo è disegnato come l'output di `tree`
 export default function Skill({ t }) {
   return (
-    <>
-      <Sezione id="competenze" className={style.skill_section}>
-        <div className={style.info_row}>
-          <p>04</p>
-          <p className={style.info_title}>{t.titolo_competenze}</p>
-        </div>
-        {competenze.map((c) => {
-          return (
-            <div key={`${c.tipo}_column`} className={style.skill_column}>
-              <p key={`comp_${c.tipo}`} className={style.skill_title}>
-                {c.tipo === "strumenti"
-                  ? t.competenze_strumenti.toUpperCase()
-                  : c.tipo.toUpperCase()}
-              </p>
-              {c.lista.map((l) => (
-                <p key={`${c.tipo}_${l}`}>{l}</p>
+    <Sezione id="competenze" numero="03" titolo={t.titolo_competenze}>
+      <div className={style.grid}>
+        {competenze.map((c) => (
+          <div key={c.tipo} className={style.tree}>
+            <p className={style.root}>
+              {c.tipo === "strumenti" ? t.competenze_strumenti : c.tipo}
+              <span>/</span>
+            </p>
+            <ul>
+              {c.lista.map((l, i) => (
+                <li key={l}>
+                  <span className={style.branch} aria-hidden="true">
+                    {i === c.lista.length - 1 ? "└── " : "├── "}
+                  </span>
+                  {l}
+                </li>
               ))}
-            </div>
-          );
-        })}
-      </Sezione>
-    </>
+            </ul>
+          </div>
+        ))}
+      </div>
+    </Sezione>
   );
 }

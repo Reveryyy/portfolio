@@ -1,0 +1,21 @@
+.logo {
+  margin: 0;
+  font-weight: 400;
+}
+
+.logo pre {
+  margin: 0;
+  font-family: var(--mono);
+  /* 59 colonne (~35.5em): la dimensione segue la larghezza disponibile */
+  font-size: min(15px, (100vw - 3rem) / 36);
+  line-height: 1.05;
+  letter-spacing: 0;
+  white-space: pre;
+  background: linear-gradient(180deg, #ff5a63 0%, var(--red-500) 45%, var(--red-800) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 18px rgb(180 20 40 / 0.35));
+  cursor: pointer;
+  user-select: none;
+}

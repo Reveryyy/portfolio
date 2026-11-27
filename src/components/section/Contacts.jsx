@@ -1,52 +1,47 @@
-import style from "./Contacts.module.css";
 import Sezione from "../layout/Sezione";
+import style from "./Contacts.module.css";
+
+const contatti = [
+  { cmd: "mail", label: "reveryycontact@gmail.com", href: "mailto:reveryycontact@gmail.com" },
+  { cmd: "git", label: "github.com/reveryyy", href: "https://github.com/Reveryyy" },
+  { cmd: "tg", label: "t.me/ImReveryy", href: "https://t.me/ImReveryy" },
+];
 
 export default function Contacts({ t }) {
   return (
-    <>
-      <Sezione id="contatti" className={style.contacts_section}>
-        <div className={style.info_row}>
-          <p>05</p>
-          <p className={style.info_title}>{t.titolo_contatti}</p>
+    <Sezione id="contatti" numero="04" titolo={t.titolo_contatti}>
+      <div className={style.row}>
+        <div>
+          <p className={style.title}>{t.parliamo_codice}</p>
+          <p className={style.description}>
+            {t.contatti_desc1}
+            <br />
+            {t.contatti_desc2}
+          </p>
         </div>
 
-        <div className={style.section_row}>
-          <div className={style.column}>
-            <p className={style.title}>{t.parliamo_codice}</p>
-            <p className={style.description}>
-              {t.contatti_desc1}
-              <br />
-              {t.contatti_desc2}
-            </p>
+        <div className={style.terminal}>
+          <div className={style.bar}>
+            <span className={style.dots} aria-hidden="true">● ● ●</span>
+            <span>reveryy@contatti: ~</span>
           </div>
-          <div className={style.utils_column}>
-            <a
-              className={style.utils_link}
-              href="mailto:reveryycontact@gmail.com"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              reveryycontact@gmail.com ↗
-            </a>
-            <a
-              className={style.utils_link}
-              href="https://github.com/Reveryyy"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              github.com/reveryyy ↗
-            </a>
-            <a
-              className={style.utils_link}
-              href="https://t.me/ImReveryy"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              t.me/ImReveryy ↗
-            </a>
-          </div>
+          <ul className={style.lines}>
+            {contatti.map((c) => (
+              <li key={c.cmd}>
+                <span className={style.dollar}>$</span>
+                <span className={style.cmd}>{c.cmd}</span>
+                <a href={c.href} target="_blank" rel="noopener noreferrer">
+                  {c.label} <span className={style.arrow}>↗</span>
+                </a>
+              </li>
+            ))}
+            <li>
+              <span className={style.dollar}>$</span>
+              <span className={style.caret} aria-hidden="true" />
+            </li>
+          </ul>
         </div>
-      </Sezione>
-    </>
+      </div>
+    </Sezione>
   );
 }
